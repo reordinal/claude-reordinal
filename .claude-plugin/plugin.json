@@ -1,0 +1,21 @@
+{
+  "name": "reordinal",
+  "displayName": "Reordinal",
+  "description": "Browse jobs and candidates and act on your Reordinal ATS — review applicants, check ATS scores, move stages, tag, and rerun scoring — right from Claude Code.",
+  "version": "0.0.1",
+  "author": {
+    "name": "Reordinal"
+  },
+  "homepage": "https://reordinal.com",
+  "repository": "https://github.com/reordinal/claude-reordinal",
+  "license": "MIT",
+  "keywords": [
+    "ats",
+    "recruiting",
+    "resume",
+    "hiring",
+    "candidates",
+    "applicant-tracking",
+    "reordinal"
+  ]
+}

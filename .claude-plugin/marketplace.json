@@ -1,0 +1,17 @@
+{
+  "name": "reordinal",
+  "owner": {
+    "name": "Reordinal"
+  },
+  "metadata": {
+    "description": "Reordinal — browse and act on your ATS jobs and candidates from Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "reordinal",
+      "source": "./",
+      "version": "0.0.1",
+      "description": "Recruiter ATS in Claude Code: list jobs, filter candidates by ATS score, inspect resumes, move stages, tag, and rerun scoring."
+    }
+  ]
+}

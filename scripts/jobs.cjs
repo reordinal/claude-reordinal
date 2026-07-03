@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+"use strict";var p="https://api.reordinal.com";function c(t){let n=process.env[t];return n&&n.trim()?n.trim():void 0}function u(){let t=c("REORDINAL_API_KEY");if(t)return t;console.error(`Reordinal API key not configured.
+
+Set it before launching Claude:
+  export REORDINAL_API_KEY=rd_live_...
+  claude
+
+Create a key in the Reordinal dashboard: Settings \u2192 API Keys.
+`),process.exit(1)}function g(){return c("REORDINAL_API_URL")??p}async function a(t,n,r,e,o){let s=`${n}${e}`,i=await fetch(s,{method:r,headers:{"X-API-Key":t,"Content-Type":"application/json"},...o!==void 0?{body:JSON.stringify(o)}:{}});return l(i)}async function l(t){let n;try{n=await t.json()}catch{throw new Error(`API returned non-JSON response: HTTP ${t.status} ${t.statusText}`)}if(!t.ok||n.status==="fail"||n.error){let r=n.error?.message||`HTTP ${t.status}: ${t.statusText}`,e=n.error?.code;throw new Error(e?`${r} (${e})`:r)}return n.data}function f(t,n){return{get:r=>a(t,n,"GET",r),post:(r,e)=>a(t,n,"POST",r,e),patch:(r,e)=>a(t,n,"PATCH",r,e)}}function T(t){if(typeof t.jobId!="string"||!t.jobId.trim())throw new Error("jobId is required");return encodeURIComponent(t.jobId.trim())}async function A(){let[t,n]=process.argv.slice(2);(!t||!["list","get"].includes(t))&&(console.error("Usage: jobs.cjs <list|get> '<json>'"),process.exit(1));let e=n?JSON.parse(n):{},o=f(u(),g());switch(t){case"list":{let s=new URLSearchParams;typeof e.status=="string"&&s.set("status",e.status),e.limit!==void 0&&s.set("limit",String(e.limit)),e.offset!==void 0&&s.set("offset",String(e.offset));let i=s.toString(),d=await o.get(`/api/v1/jobs${i?`?${i}`:""}`);console.log(JSON.stringify(d));break}case"get":{let s=await o.get(`/api/v1/jobs/${T(e)}`);console.log(JSON.stringify(s));break}}}A().catch(t=>{console.error(JSON.stringify({error:t instanceof Error?t.message:String(t)})),process.exit(1)});
